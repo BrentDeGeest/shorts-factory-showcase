@@ -1,0 +1,77 @@
+{
+  "name": "shorts-factory",
+  "version": "0.76.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.20.0 <25",
+    "npm": ">=11 <12"
+  },
+  "packageManager": "npm@11.19.0",
+  "workspaces": [
+    "apps/web",
+    "services/api",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "tsx watch services/api/src/server.ts",
+    "dev:web": "npm run dev --workspace @shorts-factory/web",
+    "build": "npm run typecheck && npm run build --workspace @shorts-factory/web",
+    "start": "tsx services/api/src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/build-media-worker.mjs && tsx --test tests/*.test.ts",
+    "test:worker": "python -m unittest discover -s workers/media/tests -v",
+    "test:web": "playwright test",
+    "test:db": "tsx --test tests/database.integration.ts",
+    "verify": "npm run build && npm test && npm run test:worker && node scripts/check-repository.mjs",
+    "db:migrate": "tsx services/api/src/migrate.ts",
+    "fixture": "python workers/media/generate_fixture.py",
+    "worker:check": "python workers/media/worker.py --once",
+    "desktop:build": "npm run build && node scripts/build-desktop.mjs",
+    "desktop:dev": "npm run desktop:build && electron desktop",
+    "desktop:package": "python scripts/prepare-youtube.py && npm run desktop:build && node scripts/package-windows.mjs",
+    "test:desktop": "playwright test --config playwright.desktop.config.ts",
+    "release:build": "npm run desktop:package && electron-builder --win nsis --x64 --prepackaged \".desktop-build/Shorts Factory\" --config electron-builder.yml --publish never",
+    "release:verify": "node scripts/verify-release.mjs",
+    "ship": "node scripts/ship.mjs",
+    "test:links": "node scripts/smoke-link-import.mjs",
+    "test:chat-live": "node scripts/smoke-chat.mjs",
+    "test:capture-live": "tsx scripts/smoke-capture.ts",
+    "test:capture-ui": "node scripts/smoke-capture-ui.mjs",
+    "test:clip-memory": "tsx scripts/smoke-clip-memory.ts",
+    "test:clip-browser": "node scripts/smoke-clip-browser.mjs",
+    "test:shorts-media": "tsx scripts/smoke-shorts.ts",
+    "test:shorts-ui": "node scripts/smoke-shorts-ui.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.2",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/semver": "7.8.0",
+    "electron": "45.3.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "js-yaml": "4.3.2",
+    "resedit": "1.7.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11",
+    "mediainfo.js": "0.3.8",
+    "semver": "7.8.6"
+  },
+  "overrides": {
+    "app-builder-lib": {
+      "minimatch": "11.0.1"
+    },
+    "@electron/universal": {
+      "minimatch": "11.0.1"
+    }
+  },
+  "description": "Local-first livestream highlight studio",
+  "author": "BrentDeGeest"
+}

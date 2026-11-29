@@ -1,0 +1,28 @@
+.compilations{display:grid;gap:14px}
+.comp-new{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
+.comp-new label,.comp-fields label,.comp-upload label{display:grid;gap:4px;font-size:.85rem}
+.comp-error{color:var(--danger,#e5484d)}
+.comp-layout{display:grid;grid-template-columns:minmax(200px,260px) 1fr;gap:16px;align-items:start}
+.comp-list{display:grid;gap:6px}
+.comp-list button{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#3334);background:var(--panel,transparent);color:inherit;cursor:pointer}
+.comp-list button[aria-current]{border-color:var(--accent,#9bd35a);box-shadow:inset 3px 0 0 var(--accent,#9bd35a)}
+.comp-list span,.comp-list small{opacity:.75;font-size:.82rem}
+.comp-editor{display:grid;gap:12px;min-width:0}
+.comp-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.comp-fields label:last-child{grid-column:1/-1}
+.comp-fields input,.comp-fields textarea{width:100%;box-sizing:border-box}
+.comp-warn{color:#e8a33c;font-size:.85rem}
+.comp-items{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:clip}
+.comp-items li{display:grid;grid-template-columns:auto 88px 1fr auto;align-items:center;gap:10px;padding:6px 8px;border:1px solid var(--line,#3334);border-radius:8px;counter-increment:clip}
+.comp-items li::before{content:counter(clip);opacity:.6;font-variant-numeric:tabular-nums;width:1.6em;text-align:right}
+.comp-items img,.comp-noposter{width:88px;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:#0003}
+.comp-item-text{display:grid;min-width:0}
+.comp-item-text strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.comp-item-text small{opacity:.7}
+.comp-item-buttons{display:flex;gap:2px}
+.comp-video{width:100%;max-height:60vh;background:#000;border-radius:8px}
+.comp-description{width:100%;box-sizing:border-box;font-family:inherit}
+@media (max-width:900px){.comp-layout{grid-template-columns:1fr}.comp-fields{grid-template-columns:1fr}}
+.comp-item-buttons button{min-width:32px;min-height:32px;font-size:1rem;text-decoration:none;border-radius:6px}
+.comp-item-buttons button:hover:not(:disabled){background:#8882}
+.comp-fields textarea,.comp-fields input{font-family:inherit;font-size:.95rem;padding:6px 8px}

@@ -1,0 +1,24 @@
+appId: com.brentdegeest.shorts-factory
+productName: Shorts Factory
+directories:
+  output: .release
+artifactName: Shorts-Factory-Setup-${version}.${ext}
+publish:
+  provider: github
+  owner: BrentDeGeest
+  repo: shorts-factory
+  private: true
+win:
+  icon: branding/app.ico
+  target:
+    - target: nsis
+      arch: [x64]
+  signAndEditExecutable: false
+nsis:
+  oneClick: true
+  perMachine: false
+  allowElevation: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false

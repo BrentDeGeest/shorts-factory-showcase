@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:shorts-factory:job:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "job_id",
+    "tenant_id",
+    "kind",
+    "dedupe_key",
+    "input",
+    "rights_version",
+    "placement",
+    "attempt",
+    "fence",
+    "trace_id"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "job_id": { "type": "string", "format": "uuid" },
+    "tenant_id": { "type": "string", "format": "uuid" },
+    "kind": { "const": "render" },
+    "dedupe_key": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["render_version_id"],
+      "properties": {
+        "render_version_id": { "type": "string", "format": "uuid" }
+      }
+    },
+    "rights_version": { "type": "integer", "minimum": 1 },
+    "placement": { "enum": ["local_only", "cloud_allowed"] },
+    "attempt": { "type": "integer", "minimum": 1 },
+    "fence": { "type": "integer", "minimum": 1 },
+    "trace_id": { "type": "string", "minLength": 1, "maxLength": 128 }
+  }
+}

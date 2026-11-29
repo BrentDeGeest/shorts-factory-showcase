@@ -1,0 +1,2 @@
+# M0 worker and fixture generator use Python 3.13 standard library only.
+# No model downloads, API SDKs or paid services.

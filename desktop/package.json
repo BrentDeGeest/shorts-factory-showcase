@@ -1,0 +1,6 @@
+{
+  "name": "shorts-factory-desktop",
+  "version": "0.76.0",
+  "private": true,
+  "main": "main.runtime.cjs"
+}

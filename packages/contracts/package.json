@@ -1,0 +1,24 @@
+{
+  "name": "@shorts-factory/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./report": "./src/report.ts",
+    "./updates": "./src/updates.ts",
+    "./library": "./src/library.ts",
+    "./watchlist": "./src/watchlist.ts",
+    "./chat": "./src/chat.ts",
+    "./capture": "./src/capture.ts",
+    "./shorts": "./src/shorts.ts",
+    "./compilations": "./src/compilations.ts",
+    "./captions": "./src/captions.ts",
+    "./titles": "./src/titles.ts",
+    "./fonts": "./src/fonts.ts"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

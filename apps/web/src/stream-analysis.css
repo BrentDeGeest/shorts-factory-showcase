@@ -1,0 +1,42 @@
+.stream-analysis { margin:24px 0; border:1px solid var(--t-bd-c5d2b4); border-radius:10px; background:var(--t-bg-fbfcf8); padding:20px; }
+.analysis-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:18px; }
+.analysis-heading h2 { margin:0 0 7px; font-size:23px; }
+.analysis-heading p,.player-hint,.analysis-method { color:var(--t-fg-718064); font-size:11px; line-height:1.8; }
+.analysis-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.analysis-actions button,.chat-feed-heading button { border:1px solid var(--t-bd-bdcdae); border-radius:6px; padding:8px 10px; background:var(--t-bg-edf2e4); color:var(--t-fg-425b34); cursor:pointer; font-size:11px; }
+.analysis-viewers { display:grid; grid-template-columns:minmax(400px,1.8fr) minmax(240px,1fr); gap:16px; }
+.stream-player-slot { min-width:400px; height:340px; background:var(--t-bg-152019); color:var(--t-fg-c5d2b4); display:grid; place-items:center; border-radius:6px; overflow:hidden; }
+.stream-player-slot p { padding:25px; font-size:13px; line-height:1.8; }
+.video-hidden { padding:40px 20px; background:var(--t-bg-edf2e4); color:var(--t-fg-526a43); font-size:13px; }
+.chat-column { min-width:0; border:1px solid var(--t-bd-dce4d3); border-radius:6px; overflow:hidden; }
+.chat-feed-heading { display:flex; align-items:center; justify-content:space-between; background:var(--t-bg-edf2e4); padding:10px; font-size:12px; min-height:44px; }
+.chat-feed { height:296px; overflow-y:auto; overflow-x:hidden; padding:12px; overscroll-behavior:contain; }
+.chat-message { font-size:12px; line-height:1.65; margin:0 0 10px; overflow-wrap:anywhere; }
+.chat-message strong { color:var(--t-fg-637c46); }
+.chat-empty { font-size:12px; line-height:1.8; color:var(--t-fg-7b876e); }
+.chat-reading { padding:18px; background:var(--t-bg-edf2e4); border:1px solid var(--t-bd-ccd9bf); border-radius:7px; display:grid; grid-template-columns:1fr auto; gap:10px; margin:18px 0; }
+.chat-reading h3 { margin:8px 0 0; font-size:20px; }
+.chat-reading ul { grid-column:1/-1; margin:0; padding-left:18px; font-size:12px; line-height:1.8; color:var(--t-fg-5d7350); }
+.signal-score { font-size:25px; align-self:center; }
+.signal-excited { background:var(--t-bg-e6f3cf); border-color:var(--t-bd-83aa52); }
+.signal-quiet { background:var(--t-bg-eef0f4); border-color:var(--t-bd-bcc6d4); }
+.chat-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.chat-metrics > div { display:flex; flex-direction:column; gap:12px; background:var(--t-bg-f0f3e9); border-radius:6px; padding:14px; min-width:0; }
+.chat-metrics span { font-size:10px; line-height:1.5; color:var(--t-fg-6b7c5e); }
+.chat-metrics strong { font-size:21px; color:var(--t-fg-3a5131); overflow-wrap:anywhere; }
+.chat-timeline { border-top:1px solid var(--t-bd-d8e1ce); margin-top:20px; padding-top:15px; font-size:12px; line-height:1.8; }
+.chat-timeline h3 { margin:0 0 12px; font-size:14px; }
+.chat-timeline ol { padding:0; list-style:none; max-height:240px; overflow-y:auto; }
+.chat-timeline li { display:flex; gap:12px; flex-wrap:wrap; padding:10px 0; border-bottom:1px solid var(--t-bd-e2e8db); }
+.chat-timeline time { color:var(--t-fg-7d886f); }
+.chat-alert { display:flex; align-items:center; justify-content:space-between; gap:15px; border:1px solid var(--t-bd-aabd93); border-radius:7px; padding:15px; font-size:13px; margin-bottom:20px; }
+.chat-alert p { margin:6px 0 0; font-size:12px; }
+.chat-alert button { border:0; background:transparent; font-size:23px; cursor:pointer; color:var(--t-fg-536447); }
+.watch-analysis-actions { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+.watch-analysis-actions button { border:1px solid var(--t-bd-bdcdae); border-radius:6px; padding:9px; background:var(--t-bg-edf2e4); color:var(--t-fg-425b34); cursor:pointer; font-size:12px; }
+.watch-running { color:var(--t-fg-4c7138); font-size:12px; line-height:1.8; }
+@media(max-width:1200px) { .analysis-viewers { grid-template-columns:minmax(0,1fr); } .chat-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:720px) { .chat-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .stream-player-slot { min-width:0; } .stream-analysis { padding:12px; } }
+
+.analysis-method label {display:inline-flex;flex-direction:column;gap:.4rem;margin:.7rem 1rem .7rem 0;}
+.analysis-method input,.analysis-method select {padding:.5rem;max-width:15rem;}

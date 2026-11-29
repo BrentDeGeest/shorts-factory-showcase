@@ -1,0 +1,16 @@
+{
+  "comment": "Numbers for scripts/weekly/render.py. The rules in words are in SHORT_STYLE.md; change both together.",
+  "max_per_streamer_day": 3,
+  "instagram_per_day": 3,
+  "voice": {"model": "kokoro-v1.0", "name": "am_michael", "speed": 1.05, "lang": "en-us", "gain": 1.8, "duck_to": 0.18},
+  "layout": {"width": 1080, "height": 1920, "cam_height": 760, "seam": 8, "seam_colour": "0xC9EF7A", "background": "0x0e0f0c", "chat_width": 410, "game_blur": 26, "fps": 30},
+  "zoom": {"ramp": 0.45, "min": 1.6, "max": 2.6},
+  "flash_forward": {"border_colour": "0xFFE500", "border": 14, "rewind_seconds": 1.1, "label": "WAIT FOR IT…", "rewind_label": "HOW IT STARTED"},
+  "captions": {"font": "Bowlby One", "size": 64, "chat_size": 56, "keyword_colour": "&H00E5FF&", "outline": 5},
+  "corners": {"left": "@MyChannel", "right": "IG @mychannel", "badge": "branding/profile-badge.png", "badge_size": 54},
+  "campaigns": {"ohnepixel": {"watermark": "@ohnepixel", "colour": "&H00F0369B&", "hashtag": "#ohnepixel", "first": true}},
+  "gambling_games": "slots|casino|gambl|poker|blackjack|roulette|virtual casino",
+  "gambling_words": "case open|unbox|stake\\.|gamba|roulette|casino|jackpot|crash game|csgoroll|hellcase|skinclub|gamdom",
+  "encode": {"crf": 19, "preset": "veryfast", "audio_bitrate": "192k"},
+  "checks": {"min_seconds": 12, "max_seconds": 180, "loudness_min": -24, "loudness_max": -9, "max_av_gap": 0.1}
+}

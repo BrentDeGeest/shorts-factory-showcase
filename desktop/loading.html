@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'"
+    />
+    <title>Shorts Factory</title>
+    <link rel="stylesheet" href="loading.css" />
+  </head>
+  <body>
+    <main>
+      <span class="brand">SHORTS FACTORY</span>
+      <h1 id="heading">Opening your studio…</h1>
+      <p id="message">Starting the app…</p>
+      <section id="upkeep" hidden>
+        <progress id="upkeep-progress" aria-label="Updating your clips" value="0" max="1"></progress>
+        <button id="skip" class="quiet">Open now, finish next time</button>
+      </section>
+      <section id="recovery" hidden>
+        <button id="retry">Try again</button
+        ><button id="save">Copy for chat</button
+        >
+        <p id="result" role="status"></p>
+
+      </section>
+    </main>
+    <script src="loading.js"></script>
+  </body>
+</html>
